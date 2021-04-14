@@ -5,10 +5,11 @@ This project aims to render a work like [QT-Opt](https://sites.google.com/view/q
 ## Table of Contents
 - [Software and Hardware](https://github.com/learningLogisticsLab/binPicking/wiki#software-and-hardware)
 - [Core Research Papers](https://github.com/learningLogisticsLab/binPicking/wiki#core-research-papers)
-- Simulation:
-  - Objects:
-- State Representation:
-  - [Graphs](https://github.com/learningLogisticsLab/binPicking/wiki/Graph-based-DRL)
+- Development Stages
+   - Simulation:
+      - [Objects](https://github.com/learningLogisticsLab/binPicking/wiki/Object-Generation,-Inclusion,-and-Arrangement): Object generation, object inclusion, and object arrangement.
+   - State Representation:
+      - [Graphs](https://github.com/learningLogisticsLab/binPicking/wiki/Graph-based-DRL)
 
 ---
 ### Software and Hardware
