@@ -30,6 +30,7 @@ This project aims to render a work like [QT-Opt](https://sites.google.com/view/q
 
 - Graphs
   - Visual-Semantic Graph Attention Network for Human-Object Interaction Detection: [[Project](http://www.juanrojas.net/vspgmn/)] [[Paper](https://arxiv.org/abs/2001.02302)] [[Code](https://github.com/birlrobotics/vs-gats)] [[Video](https://www.youtube.com/watch?v=Bi_AQpb-Qj0)]
+  - Magnet: Deep Multi-Agent Reinforcement Learning with Relevance Graphs: [[Paper](https://arxiv.org/abs/1811.12557)] [[Code](https://github.com/tegg89/magnet)]
   - Deep Reinforcement Learning meets Graph Neural Networks-exploring a routing optimization use case: [[Paper](https://arxiv.org/abs/1910.07421)] [[Code](https://github.com/knowledgedefinednetworking/DRL-GNN)]
 
 --- 
