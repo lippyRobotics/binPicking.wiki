@@ -10,6 +10,8 @@ This project aims to render a work like [QT-Opt](https://sites.google.com/view/q
       - [Objects](https://github.com/learningLogisticsLab/binPicking/wiki/Object-Generation,-Inclusion,-and-Arrangement): Object generation, object inclusion, and object arrangement.
    - State Representation:
       - [Graphs](https://github.com/learningLogisticsLab/binPicking/wiki/Graph-based-DRL)
+   - Real-Robot Experiments:
+      - [ROS-Interfaces in Robosuite](https://github.com/learningLogisticsLab/binPicking/wiki/ros-interfaces-in-robosuite)
 
 ---
 ### Software and Hardware
