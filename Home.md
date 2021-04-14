@@ -20,6 +20,8 @@ This project aims to render a work like [QT-Opt](https://sites.google.com/view/q
 - Object Detection and Tracking: [TBD](https://blog.netcetera.com/object-detection-and-tracking-in-2020-f10fb6ff9af3)
 - Graph Lib: [Deep Graph Lib](https://github.com/dmlc/dgl)
 - Panda Robot: [[Specs](https://www.franka.de/technology)] [[ROS-panda](https://github.com/frankaemika/franka_ros/tree/noetic-devel)] [[FCI](https://frankaemika.github.io/docs/)]
+- Camera: TBD
+- Objects: TBD
 
 ---
 ### Core Research Papers
