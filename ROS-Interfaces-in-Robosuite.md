@@ -4,7 +4,7 @@ The toolsuite provides a set of tools to more easily create tasks across a numbe
 
 The toolsuite is very well designed and is completely modularizable. Robosuite.ai is compatible with OpenAI gym, which facilitates running DRL algorithms on the models.
 
-The goal of this project is to maintain the same skeleton of the toolsuite simulation framework (https://ro-bosuite.ai/docs/simulation/robot.html), but in cases where we want to run the code with the real robot instead of the mujoco simulator, be able to do it seamlessly.
+The goal of this project is to maintain the same skeleton of the toolsuite simulation framework (https://robosuite.ai/docs/simulation/robot.html), but in cases where we want to run the code with the real robot instead of the mujoco simulator, be able to do it seamlessly.
 
 The aim is to connect to the real robot via ROS (www.ros.org). Currently, we will work with ROS 1.0 Noetic on Ubuntu 20.04. More specifically, it will be to create an alternative set of internal functions to robosuite.ai that run ROS appropriate nodes/services/actions when using a real robot.
 
