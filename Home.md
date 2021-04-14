@@ -9,13 +9,10 @@ This project aims to render a work like [QT-Opt](https://sites.google.com/view/q
 - Code-base: [Robosuite-Benchmarks](https://github.com/ARISE-Initiative/robosuite-benchmark/) built on top of [rlkit](https://github.com/vitchyr/rlkit.git)
 - Object Detection and Tracking: [TBD](https://blog.netcetera.com/object-detection-and-tracking-in-2020-f10fb6ff9af3)
 - Graph Lib: [Deep Graph Lib](https://github.com/dmlc/dgl)
-- Robot: 
-  - Model: [Panda](https://www.franka.de/technology)
-  - ROS: [ROS-panda](https://github.com/frankaemika/franka_ros/tree/noetic-devel)
-  - FCI: [Franka Control Interface](https://frankaemika.github.io/docs/)
+- Panda Robot: [[Specs](https://www.franka.de/technology)] [[ROS-panda](https://github.com/frankaemika/franka_ros/tree/noetic-devel)] [[FCI](https://frankaemika.github.io/docs/)]
 
 ### Core Research Papers
-- Large-Scale Bin-Pikcing
+- Large-Scale Bin-Picking
   - QT-Opt [[Project Page](https://sites.google.com/view/qtopt)] [[Paper](https://arxiv.org/abs/1806.10293)] [[Model Code](https://github.com/google-research/tensor2robot/tree/master/research/qtopt)]
   - Quantile QT-OPT: [[Project](https://q2-opt.github.io/)]
   - Never Stop Learning: [[Project Page](https://sites.google.com/view/efficient-ft/home)] [[Vid1](https://www.youtube.com/watch?v=pPDVewcSpdc) [Vid2](https://www.youtube.com/watch?v=9gX24m3kcjA)] [[Paper](https://arxiv.org/abs/2004.10190)]
@@ -23,4 +20,8 @@ This project aims to render a work like [QT-Opt](https://sites.google.com/view/q
 - Invariance
   - ITER: [[Project](http://www.juanrojas.net/iter/)] [Video](https://www.youtube.com/watch?v=Ac3c_xs7pJ8) [Paper](https://arxiv.org/abs/1909.10707) [Code](https://github.com/birlrobotics/ITER_KER_GER)
   - Meta-Learning Symmetries: [[Paper](https://arxiv.org/abs/2007.02933)] [[Code](https://github.com/rojas70/metalearning-symmetries)]
+
+- Graphs
+  - Visual-Semantic Graph Attention Network for Human-Object Interaction Detection: [[Project](http://www.juanrojas.net/vspgmn/)] [[Paper](https://arxiv.org/abs/2001.02302)] [[Code](https://github.com/birlrobotics/vs-gats)] [[Video](https://www.youtube.com/watch?v=Bi_AQpb-Qj0)]
+  - Deep Reinforcement Learning meets Graph Neural Networks-exploring a routing optimization use case: [[Paper](https://arxiv.org/abs/1910.07421)] [[Code](https://github.com/knowledgedefinednetworking/DRL-GNN)]
 
