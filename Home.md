@@ -31,7 +31,7 @@ This project aims to render a work like [QT-Opt](https://sites.google.com/view/q
   - Never Stop Learning: [[Project Page](https://sites.google.com/view/efficient-ft/home)] [[Vid1](https://www.youtube.com/watch?v=pPDVewcSpdc) [Vid2](https://www.youtube.com/watch?v=9gX24m3kcjA)] [[Paper](https://arxiv.org/abs/2004.10190)]
 
 - Invariance
-  - ITER: [[Project](http://www.juanrojas.net/iter/)] [Video](https://www.youtube.com/watch?v=Ac3c_xs7pJ8) [Paper](https://arxiv.org/abs/1909.10707) [Code](https://github.com/birlrobotics/ITER_KER_GER)
+  - ITER: [[Project](http://www.juanrojas.net/iter/)] [[Video](https://www.youtube.com/watch?v=Ac3c_xs7pJ8)] [[Paper](https://arxiv.org/abs/1909.10707)] [[Code](https://github.com/birlrobotics/ITER_KER_GER)]
   - Meta-Learning Symmetries: [[Paper](https://arxiv.org/abs/2007.02933)] [[Code](https://github.com/rojas70/metalearning-symmetries)]
 
 - Graphs
