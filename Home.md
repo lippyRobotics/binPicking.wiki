@@ -2,6 +2,11 @@
 
 This project aims to render a work like [QT-Opt](https://sites.google.com/view/qtopt) sample efficient by using invariance and equivariance principles like those in [ITER](www.juanrojas.net/iter/) with a large set of diverse and complex objects. 
 
+## Table of Contents
+- [Software and Hardware](https://github.com/learningLogisticsLab/binPicking/wiki#software-and-hardware)
+- [Core Research Papers](https://github.com/learningLogisticsLab/binPicking/wiki#core-research-papers)
+- 
+
 ### Software and Hardware
 - Modelling: [Solidworks](https://www.solidworks.com/)
 - Simulator: [Mujoco 2.0](www.mujoco.org)
