@@ -7,7 +7,7 @@ This project aims to render a work like [QT-Opt](https://sites.google.com/view/q
 - [Core Research Papers](https://github.com/learningLogisticsLab/binPicking/wiki#core-research-papers)
 - Development Stages
    - Simulation:
-      - [Objects](https://github.com/learningLogisticsLab/binPicking/wiki/Object-Generation,-Inclusion,-and-Arrangement): Object generation, object inclusion, and object arrangement.
+      - [Objects](https://github.com/learningLogisticsLab/binPicking/wiki/Object-Generation,-Inclusion,-and-Arrangement): Object categorization, generation, inclusion, and arrangement.
    - State Representation:
       - [Graphs](https://github.com/learningLogisticsLab/binPicking/wiki/Graph-based-DRL)
    - Real-Robot Experiments:
