@@ -19,9 +19,16 @@ Tutorial to learn to begin working with objects: https://studywolf.wordpress.com
 
 
 ### Generation
+1. Mujoco Object
 
+
+2. Existing Datasets
+- There are a number of existing datasets that contain relevant files. From these, we can: (a) identify which ones fit well with our categorization, (b) build the mujoco XML file from mesh, texture, and dynamic data (friction, damping, stiffness), and geometric data (distance from center to top and bottom and center-to-edge).
+
+3. Automatic Generation:
+- Investigate the possibility of coding a script that can generate the XML files on the fly given the existing mesh, texture file, and meta-data from solid-works. 
 
 ### Inclusion
-
+4. Once the .XML files are created alongside with the mesh and the texture files, we need to let the simulation know that these objects exists before they can be used. This information is found in....
 
 ### Arrangement
