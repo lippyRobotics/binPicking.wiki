@@ -3,7 +3,6 @@ A key goal of this work is to learn dexterous picking for a large set of diverse
 
 What is a large number? QT-OPT used around 1000 objects in their experiments. About half for training and a half for testing. Note: they did not test all 500 at the same time. They had bins with about 30 objects inside of them and they would shift them out across experiments.
 
-### Simulation
 To see if our algorithms work properly in DRL, it is important to verify them in simulation first. It is for this reason that we also need to simulate a diverse set of a large number of objects. What objects should we choose?
 
 ### Classification
@@ -30,14 +29,23 @@ Understand how Mujoco simulates objects. Study the documentation and prepare a d
 
 2. Existing Datasets
 There are at least 3 existing datasets that contain files that we can use to build Mujoco models: 
-- [YCB](https://www.ycbbenchmarks.com/): [repo](www.github.com/sea-bass/ycb-tools.git)
+- YCB: [Project Page](https://www.ycbbenchmarks.com/) [repo](www.github.com/sea-bass/ycb-tools.git)
 - Dexnet: [[Objects](https://berkeley.app.box.com/s/w6bmvvkp399xtjpgskwq1cytkndmm7cn/folder/27998294025)] [[Project Page](https://berkeleyautomation.github.io/dex-net/)]
-- Shapenet: [Project Page](https://shapenet.org/)
-
-From these, we can: (a) identify which ones fit well with our categorization, (b) build the mujoco XML file from mesh, texture, and dynamic data (friction, damping, stiffness), and geometric data (distance from center to top and bottom and center-to-edge).
+- Shapenet: [Project Page](https://shapenet.org/) I have downloaded the db offline. Can provide directly.
+- Gazebo SDF models: It is clear that Mujoco can use URDFs, not so clear about SDFs. Gazebo has a [model database](https://github.com/osrf/gazebo_models.git) with SDFs for reference. 
 
 3. Automatic XML Generation:
-- Investigate the possibility of coding a script that can generate the XML files on the fly given the existing mesh, texture file, and meta-data from solid-works. Or at least partially automate. There is an example from the [YCB git repo](www.github.com/sea-bass/ycb-tools.git) using Python3. See the create_ycb_sdf.py script. This is designed for Gazebo, but it gives an idea of how to do it.
+Investigate the possibility of coding a script that can generate the XML files on the fly given the existing mesh, texture file, and meta-data from solid-works. Or at least partially automate. 
+
+There is an example from the [YCB git repo](www.github.com/sea-bass/ycb-tools.git) using Python3. See the [create_ycb_sdf.py](https://github.com/sea-bass/ycb-tools/blob/main/create_ycb_sdf.py) script. This is designed for Gazebo, but it gives an idea of how to do it.
+
+The generation should not only create the XML file but also check to ensure that files are put in the correct directories. The automation can also do the 'inclusion' part which will be described next. 
+
+Roadmap: 
+- Identify best objects for our categorization, 
+- Build mujoco XML files from mesh, texture, and dynamic data (friction, damping, stiffness), and geometric data (distance from center to top and bottom and center-to-edge).
+- Given the large number of objects, it is best to work hard on an automated scripting tool that could then quickly generate a large number of XML files automatically. 
+
 
 ### Inclusion
 4. Once the .XML files are created alongside with the mesh and the texture files, we need to let the simulation know that these objects exists before they can be used. This information is found in....
