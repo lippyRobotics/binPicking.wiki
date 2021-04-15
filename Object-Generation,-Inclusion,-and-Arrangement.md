@@ -54,26 +54,36 @@ Please refer to the robosuite.ai [documentation](https://robosuite.ai/docs/modul
 
 Short Version:
 - Robosuite uses classes to model robots, objects, environments, and manipulation tasks. Each of these has a parent folder. I.e. robosuite/robots; robosuite/models/objects; robosuite/environments/manipulation/tasks.
-- We are interested in expanding the bin_picking.py task (copy of pick_place.py) to be expanded in this project. 
-- At the top we have import commands. There is a specific command in [L09](https://github.com/learningLogisticsLab/robosuite/blob/master/robosuite/environments/manipulation/pick_place.py#L9) where we import objects here:
+- We are interested in expanding the bin_picking.py task (copy of pick_place.py) to be expanded in this project. To find this file, please switch to the `more_objects` branch.
+   - `git fetch --all # fetches remote branches`
+   - `git branch # lists all branches`
+   - `git checkout more_objects # switches to that branch`
+- At the top we have import commands. There is a specific command in [L09](https://github.com/learningLogisticsLab/robosuite/blob/more_objects/robosuite/environments/manipulation/bin_picking.py#L9) where we import objects here:
 ````
 from robosuite.models.objects import (
     MilkObject,
     BreadObject,
     CerealObject,
     CanObject,
+    MasterChefCanObject,
 )
 from robosuite.models.objects import (
     MilkVisualObject,
     BreadVisualObject,
     CerealVisualObject,
     CanVisualObject,
+    MasterChefCanVisualObject,
 )
 ````
 
-These classes can be imported in this way because in [./robosuite/models/objects/__init__.py](https://github.com/learningLogisticsLab/robosuite/blob/master/robosuite/models/objects/__init__.py) there is another import command that makes the classes available from the submodule [xml.objects.py](https://github.com/learningLogisticsLab/robosuite/blob/master/robosuite/models/objects/xml_objects.py). 
+These classes can be imported in this way because in [./robosuite/models/objects/__init__.py](https://github.com/learningLogisticsLab/robosuite/blob/more_objects/robosuite/models/objects/__init__.py) there is another import command that makes the classes available from the submodule [xml.objects.py](https://github.com/learningLogisticsLab/robosuite/blob/master/robosuite/models/objects/xml_objects.py). 
 
-A good way to become familiar with how this happens is to debug 
+#### Become familiar with the construction method:
+A good way to become familiar with how this happens is to debug. 
+- Make sure you have setup robsuite and mujoco properly.
+- Use your favorite IDE (i.e. Code)
+- Go to ./robosuite/demos/demo_control.py
+- Place a breakpoint in L09 of 
 
 
 ### Arrangement
