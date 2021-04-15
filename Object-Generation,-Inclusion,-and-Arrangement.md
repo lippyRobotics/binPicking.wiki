@@ -48,7 +48,10 @@ Roadmap:
 
 
 ### Inclusion
-4. Once the .XML files are created alongside with the mesh and the texture files, we need to let the simulation know that these objects exists before they can be used. This information is found in....
+Now at the XML files are available, how are they used in the code?
+
+Please refer to the robosuite.ai [documentation](https://robosuite.ai/docs/modules/overview.html). The very first you will note is that the framework is divided into Modeling APIs and Simulation APIs. In this part of the project, you are all concerned with the *Modelling APIs*.  Via robosuite, we will tell Mujoco every single detail of the simulation environment. What objects to load and where. So you must be very familiar with working with robosuite and its mujoco interface. 
+
 
 ### Arrangement
 
