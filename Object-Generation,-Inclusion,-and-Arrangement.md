@@ -7,7 +7,9 @@ What is a large number? QT-OPT used around 1000 objects in their experiments. Ab
 To see if our algorithms work properly in DRL, it is important to verify them in simulation first. It is for this reason that we also need to simulate a diverse set of a large number of objects. What objects should we choose?
 
 ### Classification
+We have initially developed a classification system that involves 6 categories (weight, longitude, texture, geometry, density, and color). The following excel sheet defines an encoding for all possible combinations of these categories (for a total of 1296 objects). It also includes 2 databases for real and synthetic objects. 
 
+The excel file is found in the [./docs/simulation/objects](https://github.com/learningLogisticsLab/binPicking/blob/main/docs/simulation/objects/object_categories_db.xlsx) folder in this repo. You can see a similar but simpler example coming from the [YCB database](https://github.com/learningLogisticsLab/binPicking/blob/main/docs/simulation/objects/ycb/YCB_object_versions.docx). 
 
 
 Mujoco documentation: http://www.mujoco.org/book/index.html
