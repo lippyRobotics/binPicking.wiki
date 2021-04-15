@@ -54,7 +54,7 @@ Please refer to the robosuite.ai [documentation](https://robosuite.ai/docs/modul
 
 Short Version:
 - Robosuite uses classes to model robots, objects, environments, and manipulation tasks. Each of these has a parent folder. I.e. robosuite/robots; robosuite/models/objects; robosuite/environments/manipulation/tasks.
-- We are interested in expanding the bin_picking.py task (copy of pick_place.py) to be expanded in this project. To find this file, please switch to the `more_objects` branch.
+- We are interested in modifying and expanding the [bin_picking.py](https://github.com/learningLogisticsLab/robosuite/blob/more_objects/robosuite/environments/manipulation/bin_picking.py) task (copy of pick_place.py) to be expanded in this project. To find this file, please switch to the `more_objects` branch.
    - `git fetch --all # fetches remote branches`
    - `git branch # lists all branches`
    - `git checkout more_objects # switches to that branch`
@@ -76,14 +76,66 @@ from robosuite.models.objects import (
 )
 ````
 
-These classes can be imported in this way because in [./robosuite/models/objects/__init__.py](https://github.com/learningLogisticsLab/robosuite/blob/more_objects/robosuite/models/objects/__init__.py) there is another import command that makes the classes available from the submodule [xml.objects.py](https://github.com/learningLogisticsLab/robosuite/blob/master/robosuite/models/objects/xml_objects.py). 
+These classes can be imported in this way because in [./robosuite/models/objects/__init__.py](https://github.com/learningLogisticsLab/robosuite/blob/more_objects/robosuite/models/objects/__init__.py) there is another import command that makes the classes available from the submodule [xml.objects.py](https://github.com/learningLogisticsLab/robosuite/blob/master/robosuite/models/objects/xml_objects.py): 
+````
+from .xml_objects import (
+    BottleObject,
+    CanObject,
+    MasterChefCanObject,
+    LemonObject,
+    MilkObject,
+    BreadObject,
+    CerealObject,
+    SquareNutObject,
+    RoundNutObject,
+    MilkVisualObject,
+    BreadVisualObject,
+    CerealVisualObject,
+    CanVisualObject,
+    MasterChefCanVisualObject,
+    PlateWithHoleObject,
+    DoorObject,
+)
+````
 
-#### Become familiar with the construction method:
+Finally, it is inside [xml_objects.py](https://github.com/learningLogisticsLab/robosuite/blob/more_objects/robosuite/models/objects/xml_objects.py) that *TWO* not *ONE* class is created for each object. Consider a "Can" object. The two classes for the can will be [CanObject](https://github.com/learningLogisticsLab/robosuite/blob/more_objects/robosuite/models/objects/xml_objects.py#L17) and [CanVisualObject.](https://github.com/learningLogisticsLab/robosuite/blob/more_objects/robosuite/models/objects/xml_objects.py#L172) The former is used to define a proper object, the latter is to define a visual fiducial that indicates position in Mujoco.
+````
+class CanObject(MujocoXMLObject):
+    """
+    Coke can object (used in PickPlace)
+    """
+
+    def __init__(self, name):
+        super().__init__(xml_path_completion("objects/can.xml"),
+                         name=name, joints=[dict(type="free", damping="0.0005")],
+                         obj_type="all", duplicate_collision_geoms=True)
+````
+````
+class CanVisualObject(MujocoXMLObject):
+    """
+    Visual fiducial of coke can (used in PickPlace)
+    Fiducial objects are not involved in collision physics.
+    They provide a point of reference to indicate a position.
+    """
+
+    def __init__(self, name):
+        super().__init__(xml_path_completion("objects/can-visual.xml"),
+                         name=name, joints=None, obj_type="visual", duplicate_collision_geoms=True)
+````
+
+##### Challenges:
+- Entering classes manually for 1000x objects in [xml_objects.py](https://github.com/learningLogisticsLab/robosuite/blob/more_objects/robosuite/models/objects/xml_objects.py) is not practical. TODO: discover how to generate boilerplate code that can get filled up automatically. 
+- Use the ID under classification (i.e. 0001) to facilitate working with all objects. 
+- For the importing of objects in [bin_picking.py](https://github.com/learningLogisticsLab/robosuite/blob/more_objects/robosuite/environments/manipulation/bin_picking.py) and the initialization of [./models/objects/__init.py](https://github.com/learningLogisticsLab/robosuite/blob/more_objects/robosuite/models/objects/__init__.py) do `from robosuite.models.objects import ` and `from xml_objects import *` respectively to pull in all available models. After which, we need to find a way to place these imports in a list and randomly pull out a number of object classes to be used in the simulation.
+
+
+#### Become familiar with the object class declaration method:
 A good way to become familiar with how this happens is to debug. 
 - Make sure you have setup robsuite and mujoco properly.
 - Use your favorite IDE (i.e. Code)
 - Go to ./robosuite/demos/demo_control.py
-- Place a breakpoint in L09 of 
+- Place a breakpoint in L09 of bin_picking.py 
+- Go back to demo_control.py and start debug session with F5. Step/step-in as necessary.
 
 
 ### Arrangement
