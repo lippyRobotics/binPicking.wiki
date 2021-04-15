@@ -17,10 +17,16 @@ The `objects_categories_db.xlsx` excel file is found in the [./docs/simulation/o
 ### Generation
 Objects can be created from scratch via a 3D modeling tool like SolidWorks or Google Sketchup, or get scanned from real-objects (i.e. [scan2mesh](https://openaccess.thecvf.com/content_CVPR_2019/papers/Dai_Scan2Mesh_From_Unstructured_Range_Scans_to_3D_Meshes_CVPR_2019_paper.pdf) or similar). scan2mesh would be a nice option since it would allow the real object set and the synthetic object set to match. Though extracting the correct dynamic properties would be a different challenge. On the other hand, a program like solidworks might makes that data more readily accessible.
 
+
 Below are a number of considerations to follow:
  
-1. Mujoco Object
+1. Mujoco Objects
 Firstmost step is to understand how Mujoco simulates things. Spend time going through the documentation and prepare a detailed presentation that reflects your understanding: [Mujoco Overview](http://www.mujoco.org/book/index.html), [Mujoco Modelling](http://www.mujoco.org/book/modeling.html) [Mujoco Models](http://www.mujoco.org/forum/index.php?resources/&page=2).
+
+    In our work, we will use [Robosuite.ai](www.robosuite.ai). Robosuite is a 'toolsuite' that builds on top of Mujoco to facilitate DRL programming. Robosuite already counts with a number of objects already included in the toolsuite. We will use our [own forked version](https://github.com/learningLogisticsLab/robosuite/tree/master/robosuite/models) to extend the existing object list. Below is a description of where you can find XML, .stl mesh files, and textures necessary to define objects in Mujoco. 
+
+    - XML files and meshes located at [./robosuite/models/assets/objects](https://github.com/learningLogisticsLab/robosuite/tree/master/robosuite/models/assets/objects)
+    - Texture files are .png files one level up at [./robosuite/models/assets/textures](https://github.com/learningLogisticsLab/robosuite/tree/master/robosuite/models/assets/textures)
 
 2. Existing Datasets
 - There are at least 3 existing datasets that contain files that we can use to build Mujoco models: [YCB](https://www.ycbbenchmarks.com/), Dexnet, and Shapenet.  From these, we can: (a) identify which ones fit well with our categorization, (b) build the mujoco XML file from mesh, texture, and dynamic data (friction, damping, stiffness), and geometric data (distance from center to top and bottom and center-to-edge).
