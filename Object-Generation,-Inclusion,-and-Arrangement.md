@@ -143,10 +143,45 @@ A good way to become familiar with how this happens is to debug.
 
 Now that we can access the objects in code, we must always adapt the modeling environment to place them in an appropriate position regardless if we import 1, 10, 30, objects. The code needs to compute all spatial coordinates of these objects in the simulation environment to know where to place them. I.e. you have a bin in front of the robot, where all objects need to be placed, how to determine their positions? Need to consider the object's radius so that we don't place two objects in such a way that they penetrate each other at the time of initialization. 
 
-Roadmap
-- Learn about Mujoco simulation http://www.mujoco.org/book/index.html
-- Study the following tutorial as well:  https://studywolf.wordpress.com/2020/03/22/building-models-in-mujoco/
-- Become acquainted with existing databases (YCB, Dexnet, Shapenet, existing URDFs)
-- 
+Robosuite uses the task classes to establish all specific aspects of the environment. Head over to [bin_picking.py](https://github.com/learningLogisticsLab/robosuite/blob/more_objects/robosuite/environments/manipulation/bin_picking.py). 
 
-*_Note: If you find other great tutorials, presentations, or videos, please share._
+Read through the docstring. Notice we have two bins (can be modified as well). Then in the __init__() method we set the center of mass of those bins at some XYZ location. 
+````
+    def __init__(
+        ...
+        bin1_pos=(0.1, -0.25, 0.8),
+        bin2_pos=(0.1, 0.28, 0.8),
+        ...
+````
+
+Task settings are set. Objects are given IDs. Here we will to update the code to use our classification IDs as the dictionary keys. If we were to use 30 objects, we would have to generate a function that loads a list of our training objects, randomly select 30 of them and returns their names to fill in the keys of this dictionary. A couple of lines later, objects are assigned a name. We would use the same IDs as names here.
+````
+self.object_to_id = {"milk": 0, "bread": 1, "cereal": 2, "can": 3} 
+...
+self.obj_names = ["Milk", "Bread", "Cereal", "Can"]
+````
+Similarly, we need to look throughout the entire class where fixed names like these are used and replace and fill them with our updated returned names. Another place where fixed names are located is the _load_model(self) method of the class:
+
+````
+       for vis_obj_cls, obj_name in zip(
+                (MilkVisualObject, BreadVisualObject, CerealVisualObject, CanVisualObject),
+                self.obj_names,
+        ):
+
+...
+        for obj_cls, obj_name in zip(
+                (MilkObject, BreadObject, CerealObject, CanObject),
+                self.obj_names,
+````
+
+Now, we need to tell the code to adjust positions appropriately according to the number of objects. The method that is in charge of this is `_reset_internal(self)`. 
+
+Some things that we need to determine here are:
+- Can we "pile" objects? If yes, how. Place objects in the air, separate enough from each other, so they fall due to gravity, and then pile up?
+- Or, should we try to space them out as neatly as possible?
+- Do the current bins work if we try to load 30 objects?
+
+Roadmap
+- Create a function that randomly returns a certain number of IDs given a desired number of objects
+- Replace fixed name usage by our new function
+- Develop a formulation to place objects appropriately based on the number of objects. 
