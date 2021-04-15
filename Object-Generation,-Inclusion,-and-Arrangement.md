@@ -12,7 +12,7 @@ The `objects_categories_db.xlsx` excel file is found in the [./docs/simulation/o
 
 1. Study the categorization of objects
 2. Learn how a code name like 0001 will be used in code but in the database will be set equivalent to the encoding of the object at hand: 000000_can for example. This means that 0001 would correspond to a light, short, smooth, hollow, rectangular, red cup.
-3. Note: any updates to our objects_categories_db.xlsx database should be pushed via git.
+3. Note: any updates to our objects_categories_db.xlsx database should be pushed via git to this repo: docs/simulation/objects/object_categories_db.xlsx.
 
 ### Generation
 Objects can be created from scratch via a 3D modeling tool like SolidWorks or Google Sketchup, or get scanned from real objects (i.e. [scan2mesh](https://openaccess.thecvf.com/content_CVPR_2019/papers/Dai_Scan2Mesh_From_Unstructured_Range_Scans_to_3D_Meshes_CVPR_2019_paper.pdf) or similar). scan2mesh would be a nice option since it would allow the real object set and the synthetic object set to match. Though extracting the correct dynamic properties would be a different challenge. On the other hand, a program like Solidworks might make that data more readily accessible.
@@ -51,6 +51,29 @@ Roadmap:
 Now at the XML files are available, how are they used in the code?
 
 Please refer to the robosuite.ai [documentation](https://robosuite.ai/docs/modules/overview.html). The very first you will note is that the framework is divided into Modeling APIs and Simulation APIs. In this part of the project, you are all concerned with the *Modelling APIs*.  Via robosuite, we will tell Mujoco every single detail of the simulation environment. What objects to load and where. So you must be very familiar with working with robosuite and its mujoco interface. 
+
+Short Version:
+- Robosuite uses classes to model robots, objects, environments, and manipulation tasks. Each of these has a parent folder. I.e. robosuite/robots; robosuite/models/objects; robosuite/environments/manipulation/tasks.
+- We are interested in expanding the bin_picking.py task (copy of pick_place.py) to be expanded in this project. 
+- At the top we have import commands. There is a specific command in [L09](https://github.com/learningLogisticsLab/robosuite/blob/master/robosuite/environments/manipulation/pick_place.py#L9) where we import objects here:
+````
+from robosuite.models.objects import (
+    MilkObject,
+    BreadObject,
+    CerealObject,
+    CanObject,
+)
+from robosuite.models.objects import (
+    MilkVisualObject,
+    BreadVisualObject,
+    CerealVisualObject,
+    CanVisualObject,
+)
+````
+
+These classes can be imported in this way because in [./robosuite/models/objects/__init__.py](https://github.com/learningLogisticsLab/robosuite/blob/master/robosuite/models/objects/__init__.py) there is another import command that makes the classes available from the submodule [xml.objects.py](https://github.com/learningLogisticsLab/robosuite/blob/master/robosuite/models/objects/xml_objects.py). 
+
+A good way to become familiar with how this happens is to debug 
 
 
 ### Arrangement
