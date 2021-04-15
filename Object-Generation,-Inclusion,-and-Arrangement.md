@@ -9,16 +9,7 @@ To see if our algorithms work properly in DRL, it is important to verify them in
 ### Classification
 We have initially developed a classification system that involves 6 categories (weight, longitude, texture, geometry, density, and color). The following excel sheet defines an encoding for all possible combinations of these categories (for a total of 1296 objects). It also includes 2 databases for real and synthetic objects. 
 
-The excel file is found in the [./docs/simulation/objects](https://github.com/learningLogisticsLab/binPicking/blob/main/docs/simulation/objects/object_categories_db.xlsx) folder in this repo. You can see a similar but simpler example coming from the [YCB database](https://github.com/learningLogisticsLab/binPicking/blob/main/docs/simulation/objects/ycb/YCB_object_versions.docx). 
-
-
-Mujoco documentation: http://www.mujoco.org/book/index.html
-Tutorial to learn to begin working with objects: https://studywolf.wordpress.com/2020/03/22/building-models-in-mujoco/
-*_Note: If you find other great tutorials, presentations, or videos, please share._
-
-
-### Classification
-
+The `objects_categories_db.xlsx` excel file is found in the [./docs/simulation/objects](https://github.com/learningLogisticsLab/binPicking/blob/main/docs/simulation/objects/object_categories_db.xlsx) folder in this repo. You can see a similar but simpler example coming from the [YCB database](https://github.com/learningLogisticsLab/binPicking/blob/main/docs/simulation/objects/ycb/YCB_object_versions.docx). 
 
 ### Generation
 1. Mujoco Object
@@ -34,3 +25,11 @@ Tutorial to learn to begin working with objects: https://studywolf.wordpress.com
 4. Once the .XML files are created alongside with the mesh and the texture files, we need to let the simulation know that these objects exists before they can be used. This information is found in....
 
 ### Arrangement
+
+Roadmap
+- Learn about Mujoco simulation http://www.mujoco.org/book/index.html
+- Study the following tutorial as well:  https://studywolf.wordpress.com/2020/03/22/building-models-in-mujoco/
+- Become acquainted with existing databases (YCB, Dexnet, Shapenet, existing URDFs)
+- 
+
+*_Note: If you find other great tutorials, presentations, or videos, please share._
