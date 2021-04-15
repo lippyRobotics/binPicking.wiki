@@ -5,7 +5,7 @@ What is a large number? QT-OPT used around 1000 objects in their experiments. Ab
 
 To see if our algorithms work properly in DRL, it is important to verify them in simulation first. It is for this reason that we also need to simulate a diverse set of a large number of objects. What objects should we choose?
 
-### Classification
+### 02 Classification
 We have initially developed a classification system that involves 6 categories (weight, longitude, texture, geometry, density, and color) and different levels. If we do not count the colors, there are a total of 144 classes. By considering a total of 9 colors for each category, there a possible 1296 combinations. The following excel sheet defines an encoding for all possible combinations of these categories. It also includes 2 databases for real and synthetic objects. The databases 
 
 The `objects_categories_db.xlsx` excel file is found in the [./docs/simulation/objects](https://github.com/learningLogisticsLab/binPicking/blob/main/docs/simulation/objects/object_categories_db.xlsx) folder in this repo. You can see a similar but simpler example coming from the [YCB database](https://github.com/learningLogisticsLab/binPicking/blob/main/docs/simulation/objects/ycb/YCB_object_versions.docx). 
@@ -14,7 +14,7 @@ The `objects_categories_db.xlsx` excel file is found in the [./docs/simulation/o
 2. Learn how a code name like 0001 will be used in code but in the database will be set equivalent to the encoding of the object at hand: 000000_can for example. This means that 0001 would correspond to a light, short, smooth, hollow, rectangular, red cup.
 3. Note: any updates to our objects_categories_db.xlsx database should be pushed via git to this repo: docs/simulation/objects/object_categories_db.xlsx.
 
-### 02 Generation
+### 03 Generation
 Objects can be created from scratch via a 3D modeling tool like SolidWorks or Google Sketchup, or get scanned from real objects (i.e. [scan2mesh](https://openaccess.thecvf.com/content_CVPR_2019/papers/Dai_Scan2Mesh_From_Unstructured_Range_Scans_to_3D_Meshes_CVPR_2019_paper.pdf) or similar). scan2mesh would be a nice option since it would allow the real object set and the synthetic object set to match. Though extracting the correct dynamic properties would be a different challenge. On the other hand, a program like Solidworks might make that data more readily accessible.
 
 Below are a number of considerations to follow:
@@ -47,7 +47,7 @@ Roadmap:
 - Given the large number of objects, it is best to work hard on an automated scripting tool that could then quickly generate a large number of XML files automatically. 
 
 
-### 03 Inclusion
+### 04 Inclusion
 Now at the XML files are available, how are they used in the code?
 
 Please refer to the robosuite.ai [documentation](https://robosuite.ai/docs/modules/overview.html). The very first you will note is that the framework is divided into Modeling APIs and Simulation APIs. In this part of the project, you are all concerned with the *Modelling APIs*.  Via robosuite, we will tell Mujoco every single detail of the simulation environment. What objects to load and where. So you must be very familiar with working with robosuite and its mujoco interface. 
@@ -138,7 +138,7 @@ A good way to become familiar with how this happens is to debug.
 - Go back to demo_control.py and start debug session with F5. Step/step-in as necessary.
 
 
-### 04 Arrangement
+### 05 Arrangement
 
 Now that we can access the objects in code, we must always adapt the modeling environment to place them in an appropriate position regardless if we import 1, 10, 30, objects. The code needs to compute all spatial coordinates of these objects in the simulation environment to know where to place them. I.e. you have a bin in front of the robot, where all objects need to be placed, how to determine their positions? Need to consider the object's radius so that we don't place two objects in such a way that they penetrate each other at the time of initialization. 
 
