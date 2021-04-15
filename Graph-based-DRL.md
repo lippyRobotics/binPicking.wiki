@@ -15,3 +15,10 @@ Note, we will have to explore exactly how how to connect entities (objects and g
  
 ### Object segmentation/tracker
 As with [VSGAT](www.juanrojas.net/vspgmn/), we will build the graph nodes by using an object segmented. In this paper, Fast-RCNN was used. But since this time, better object segmenters/trackers have been designed. We will need to integrate a better one to our work. The following link provides a nice overview of the SOTA: https://blog.netcetera.com/object-detection-and-tracking-in-2020-f10fb6ff9af3.
+
+### Roadmap 
+1. Study robosuite.ai and robosuite-benchmarks
+2. Understand the standard SAC algorithm with RGB
+3. Study the 3 papers that use Graphs in the home page
+4. Propose a way to connect graphs with SAC in manipulation
+5. Code and Test
