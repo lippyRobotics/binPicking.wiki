@@ -7,18 +7,25 @@ What is a large number? QT-OPT used around 1000 objects in their experiments. Ab
 To see if our algorithms work properly in DRL, it is important to verify them in simulation first. It is for this reason that we also need to simulate a diverse set of a large number of objects. What objects should we choose?
 
 ### Classification
-We have initially developed a classification system that involves 6 categories (weight, longitude, texture, geometry, density, and color). The following excel sheet defines an encoding for all possible combinations of these categories (for a total of 1296 objects). It also includes 2 databases for real and synthetic objects. 
+We have initially developed a classification system that involves 6 categories (weight, longitude, texture, geometry, density, and color) and different levels. If we do not count the colors, there are a total of 144 classes. By considering a total of 9 colors for each category, there a possible 1296 combinations. The following excel sheet defines an encoding for all possible combinations of these categories. It also includes 2 databases for real and synthetic objects. The databases 
 
 The `objects_categories_db.xlsx` excel file is found in the [./docs/simulation/objects](https://github.com/learningLogisticsLab/binPicking/blob/main/docs/simulation/objects/object_categories_db.xlsx) folder in this repo. You can see a similar but simpler example coming from the [YCB database](https://github.com/learningLogisticsLab/binPicking/blob/main/docs/simulation/objects/ycb/YCB_object_versions.docx). 
 
-### Generation
-1. Mujoco Object
+1. Study the categorization of objects
+2. Learn how a code name like 0001 will be used in code but in the database will be set equivalent to the encoding of the object at hand: 000000_can for example. This means that 0001 would correspond to a light, short, smooth, hollow, rectangular, red cup.
 
+### Generation
+Objects can be created from scratch via a 3D modeling tool like SolidWorks or Google Sketchup, or get scanned from real-objects (i.e. [scan2mesh](https://openaccess.thecvf.com/content_CVPR_2019/papers/Dai_Scan2Mesh_From_Unstructured_Range_Scans_to_3D_Meshes_CVPR_2019_paper.pdf) or similar). scan2mesh would be a nice option since it would allow the real object set and the synthetic object set to match. Though extracting the correct dynamic properties would be a different challenge. On the other hand, a program like solidworks might makes that data more readily accessible.
+
+Below are a number of considerations to follow:
+ 
+1. Mujoco Object
+Firstmost step is to understand how Mujoco simulates things. Spend time going through the documentation and prepare a detailed presentation that reflects your understanding: [Mujoco Overview](http://www.mujoco.org/book/index.html), [Mujoco Modelling](http://www.mujoco.org/book/modeling.html) [Mujoco Models](http://www.mujoco.org/forum/index.php?resources/&page=2).
 
 2. Existing Datasets
-- There are a number of existing datasets that contain relevant files. From these, we can: (a) identify which ones fit well with our categorization, (b) build the mujoco XML file from mesh, texture, and dynamic data (friction, damping, stiffness), and geometric data (distance from center to top and bottom and center-to-edge).
+- There are at least 3 existing datasets that contain files that we can use to build Mujoco models: [YCB](https://www.ycbbenchmarks.com/), Dexnet, and Shapenet.  From these, we can: (a) identify which ones fit well with our categorization, (b) build the mujoco XML file from mesh, texture, and dynamic data (friction, damping, stiffness), and geometric data (distance from center to top and bottom and center-to-edge).
 
-3. Automatic Generation:
+3. Automatic XML Generation:
 - Investigate the possibility of coding a script that can generate the XML files on the fly given the existing mesh, texture file, and meta-data from solid-works. 
 
 ### Inclusion
