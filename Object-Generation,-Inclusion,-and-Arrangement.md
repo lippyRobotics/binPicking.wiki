@@ -136,6 +136,7 @@ A good way to become familiar with how this happens is to debug.
 - Go to ./robosuite/demos/demo_control.py
 - Place a breakpoint in L09 of bin_picking.py 
 - Go back to demo_control.py and start debug session with F5. Step/step-in as necessary.
+- Notice that in L47 `import robosuite as suite` this import command will automatically call all the __init__.py scripts within those folders, making any imported Classes available to the parent script. 
 
 
 ### 05 Arrangement
