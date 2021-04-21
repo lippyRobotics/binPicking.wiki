@@ -154,7 +154,11 @@ Read through the docstring. Notice we have two bins (can be modified as well). T
         ...
 ````
 
-Task settings are set. Objects are given IDs. Here we will to update the code to use our classification IDs as the dictionary keys. If we were to use 30 objects, we would have to generate a function that loads a list of our training objects, randomly select 30 of them and returns their names to fill in the keys of this dictionary. A couple of lines later, objects are assigned a name. We would use the same IDs as names here.
+Task settings are set. Objects are given IDs. Here we will need to update the code to use our classification IDs as the dictionary keys. 
+
+If we were to use 30 objects, we would have to generate a function that loads a list of our training objects, randomly select 30 of them and returns their names to fill in the keys of this dictionary. 
+
+A couple of lines later, objects are assigned a name. We would use the same IDs as names here.
 ````
 self.object_to_id = {"milk": 0, "bread": 1, "cereal": 2, "can": 3} 
 ...
@@ -174,7 +178,9 @@ Similarly, we need to look throughout the entire class where fixed names like th
                 self.obj_names,
 ````
 
-Now, we need to tell the code to adjust positions appropriately according to the number of objects. The method that is in charge of this is `_reset_internal(self)`. 
+Now, we need to tell the code to adjust positions appropriately according to the number of objects. There are at least two methods involved in this. There may be more: `_reset_internal(self)` and `def _get_placement_initializer(self)`.
+
+A final aspect is to load another 30 objects every time we finish an experiment (epoch) run. Will need to double-check this email and learn from how the QT-OPT paper did it.
 
 Some things that we need to determine here are:
 - Can we "pile" objects? If yes, how. Place objects in the air, separate enough from each other, so they fall due to gravity, and then pile up?
