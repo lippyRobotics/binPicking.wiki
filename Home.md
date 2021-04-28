@@ -38,6 +38,7 @@ This project aims to render a work like [QT-Opt](https://sites.google.com/view/q
   - Reinforcement Learning with Augmented Data: [[Paper](https://proceedings.neurips.cc/paper/2020/file/e615c82aba461681ade82da2da38004a-Paper.pdf)] [[Video](https://www.youtube.com/watch?v=to7vCdkLi4s)] [[Code](https://github.com/MishaLaskin/rad)]
 
 - Graphs
+  - Towards Practical Multi-Object Manipulation using Relational Reinforcement Learning. Proceedings. [[Project](https://richardrl.github.io/relational-rl/)] [[Paper](http://arxiv.org/abs/1912.11032)] [Video](https://youtu.be/rW1HTX0VA10)] [[Code](https://github.com/richardrl/rlkit-relational)]
   - Visual-Semantic Graph Attention Network for Human-Object Interaction Detection: [[Project](http://www.juanrojas.net/vspgmn/)] [[Paper](https://arxiv.org/abs/2001.02302)] [[Code](https://github.com/birlrobotics/vs-gats)] [[Video](https://www.youtube.com/watch?v=Bi_AQpb-Qj0)]
   - Magnet: Deep Multi-Agent Reinforcement Learning with Relevance Graphs: [[Paper](https://arxiv.org/abs/1811.12557)] [[Code](https://github.com/tegg89/magnet)]
   - Deep Reinforcement Learning meets Graph Neural Networks-exploring a routing optimization use case: [[Paper](https://arxiv.org/abs/1910.07421)] [[Code](https://github.com/knowledgedefinednetworking/DRL-GNN)]
