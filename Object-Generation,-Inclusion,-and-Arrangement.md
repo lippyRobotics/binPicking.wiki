@@ -1,3 +1,8 @@
+For this work: make sure you switch to the robosuite `more_objects` branch_
+   - `git fetch --all # fetches remote branches`_
+   - `git branch # lists all branches`_
+   - `git checkout more_objects # switches to that branch`
+
 ### 01 Motivation 
 A key goal of this work is to learn dexterous picking for a large set of diverse objects. If you take a look at the [QT-OPT](https://sites.google.com/view/qtopt) work some of the core lessons is that if you want a robot that is going to be very good at picking anything, then, you need to work with a large number of objects, and additionally, you need those objects to be very diverse.
 
@@ -11,7 +16,7 @@ We have initially developed a classification system that involves 6 categories (
 The `objects_categories_db.xlsx` excel file is found in the [./docs/simulation/objects](https://github.com/learningLogisticsLab/binPicking/blob/main/docs/simulation/objects/object_categories_db.xlsx) folder in this repo. You can see a similar but simpler example coming from the [YCB database](https://github.com/learningLogisticsLab/binPicking/blob/main/docs/simulation/objects/ycb/YCB_object_versions.docx). 
 
 1. Study the categorization of objects
-2. Learn how a code name like 0001 will be used in code but in the database will be set equivalent to the encoding of the object at hand: 000000_can for example. This means that 0001 would correspond to a light, short, smooth, hollow, rectangular, red cup.
+2. We will use variable names **oXXX** for each object in the database. I.e. o0001 := 000000_can. This means that **0001** would correspond to a [light | short | smooth | hollow, rectangular | red cup].
 3. Note: any updates to our objects_categories_db.xlsx database should be pushed via git to this repo: docs/simulation/objects/object_categories_db.xlsx.
 
 ### 03 Generation
@@ -54,10 +59,9 @@ Please refer to the robosuite.ai [documentation](https://robosuite.ai/docs/modul
 
 Short Version:
 - Robosuite uses classes to model robots, objects, environments, and manipulation tasks. Each of these has a parent folder. I.e. robosuite/robots; robosuite/models/objects; robosuite/environments/manipulation/tasks.
-- We are interested in modifying and expanding the [bin_picking.py](https://github.com/learningLogisticsLab/robosuite/blob/more_objects/robosuite/environments/manipulation/bin_picking.py) task (copy of pick_place.py) to be expanded in this project. To find this file, please switch to the `more_objects` branch.
-   - `git fetch --all # fetches remote branches`
-   - `git branch # lists all branches`
-   - `git checkout more_objects # switches to that branch`
+- We are interested in modifying and expanding the [bin_picking.py](https://github.com/learningLogisticsLab/robosuite/blob/more_objects/robosuite/environments/manipulation/bin_picking.py) task (copy of pick_place.py) to be expanded in this project. 
+
+
 - At the top we have import commands. There is a specific command in [L09](https://github.com/learningLogisticsLab/robosuite/blob/more_objects/robosuite/environments/manipulation/bin_picking.py#L9) where we import objects here:
 ````
 from robosuite.models.objects import (
@@ -123,10 +127,18 @@ class CanVisualObject(MujocoXMLObject):
                          name=name, joints=None, obj_type="visual", duplicate_collision_geoms=True)
 ````
 
+Instead of listing which objects should be imported by hand, we can automate this as follows:
+
+````
+from robosuite.models.objects import * 
+mods = dir()                                                              # lists current modules
+visualObjs  = [ item for item in mods if 'VisualObject' in item ]         # keep XXXVisualObject
+objs        = [ item.replace('Visual','') for item in visualObjs ]        # remove Visual
+````
+
 ##### Challenges:
 - Entering classes manually for 1000x objects in [xml_objects.py](https://github.com/learningLogisticsLab/robosuite/blob/more_objects/robosuite/models/objects/xml_objects.py) is not practical. TODO: discover how to generate boilerplate code that can get filled up automatically. 
-- Use the ID under classification (i.e. 0001) to facilitate working with all objects. 
-- For the importing of objects in [bin_picking.py](https://github.com/learningLogisticsLab/robosuite/blob/more_objects/robosuite/environments/manipulation/bin_picking.py) and the initialization of [./models/objects/__init.py](https://github.com/learningLogisticsLab/robosuite/blob/more_objects/robosuite/models/objects/__init__.py) do `from robosuite.models.objects import ` and `from xml_objects import *` respectively to pull in all available models. After which, we need to find a way to place these imports in a list and randomly pull out a number of object classes to be used in the simulation.
+- Use the ID under classification (i.e. **o0001**) to facilitate working with all objects. 
 
 
 #### Become familiar with the object class declaration method:
