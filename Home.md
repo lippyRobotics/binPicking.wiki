@@ -3,6 +3,7 @@
 This project aims to render a work like [QT-Opt](https://sites.google.com/view/qtopt) sample efficient by using invariance and equivariance principles like those in [ITER](www.juanrojas.net/iter/) with a large set of diverse and complex objects. 
 
 ## Table of Contents
+- [Python Resources](https://github.com/learningLogisticsLab/binPicking/wiki#python)
 - [Software and Hardware](https://github.com/learningLogisticsLab/binPicking/wiki#software-and-hardware)
 - [Core Research Papers](https://github.com/learningLogisticsLab/binPicking/wiki#core-research-papers)
 - Development Stages
@@ -12,6 +13,10 @@ This project aims to render a work like [QT-Opt](https://sites.google.com/view/q
       - [Graphs](https://github.com/learningLogisticsLab/binPicking/wiki/Graph-based-DRL)
    - Real-Robot Experiments:
       - [ROS-Interfaces in Robosuite](https://github.com/learningLogisticsLab/binPicking/wiki/ROS-Interfaces-in-Robosuite)
+
+---
+### Python
+- [Resources: python, numpy, scipy, matplotlib, conda, virtualenv](https://github.com/learningLogisticsLab/binPicking/wiki/python_resources)
 
 ---
 ### Software and Hardware
