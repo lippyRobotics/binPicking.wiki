@@ -22,8 +22,9 @@ This project aims to render a work like [QT-Opt](https://sites.google.com/view/q
 ### Software and Hardware
 - Modelling: [Solidworks](https://www.solidworks.com/)
 - Simulator: [Mujoco 2.0](www.mujoco.org)
-- Toolsuite: [Robosuite.ai](www.robosuite.ai)
-- Code-base: [Robosuite-Benchmarks](https://github.com/ARISE-Initiative/robosuite-benchmark/) built on top of [rlkit](https://github.com/vitchyr/rlkit.git)
+- Toolsuite: [Robosuite.ai Home Page](www.robosuite.ai) [Robosuite Code](https://github.com/learningLogisticsLab/robosuite)
+- Code-base: [Robosuite-Benchmarks](https://github.com/learningLogisticsLab/robosuite-benchmark) built on top of [rlkit](https://github.com/vitchyr/rlkit.git)
+- Graph Based Code: [Relational RL](https://github.com/learningLogisticsLab/rlkit-relational.git) built on top of [rlkit](https://github.com/vitchyr/rlkit.git)
 - Object Detection and Tracking: [TBD](https://blog.netcetera.com/object-detection-and-tracking-in-2020-f10fb6ff9af3)
 - Graph Lib: [Deep Graph Lib](https://github.com/dmlc/dgl)
 - Panda Robot: [[Specs](https://www.franka.de/technology)] [[ROS-panda](https://github.com/frankaemika/franka_ros/tree/noetic-devel)] [[FCI](https://frankaemika.github.io/docs/)] [[ROS-Panda Interfaces adapted for DRL](https://github.com/learningLogisticsLab/panda_robot)]
