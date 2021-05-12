@@ -4,6 +4,12 @@ In this page you will find useful links to DRL Resources:
  - [Spinning-Up](https://spinningup.openai.com/en/latest/) is a great resource to get started coding
  - [Stable Baselines 3](https://stable-baselines3.readthedocs.io/en/master/guide/rl_tips.html) - well maintained, nice interface.
 
+## Learning Tools
+ - [Weights and Biases](https://www.wandb.com/) - helps to visualization and analysis tools
+ - [Optuna](https://optuna.org/) - helps to do hyperparameter optimization
+
+## Simulation 
+ - [Gym](https://github.com/openai/gym/wiki/Table-of-environments)
 ---
 
 ## Courses 
