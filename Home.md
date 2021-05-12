@@ -51,5 +51,5 @@ This project aims to render a work like [QT-Opt](https://sites.google.com/view/q
 
 --- 
 
-- Broader Proposal 
+## Broader Proposal 
   - A [broad proposal](https://www.overleaf.com/read/hwhrdrcybmbv) outlines the major ideas, possibilities, and questions for this project. 
