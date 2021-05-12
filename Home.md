@@ -50,3 +50,6 @@ This project aims to render a work like [QT-Opt](https://sites.google.com/view/q
   - Deep Reinforcement Learning meets Graph Neural Networks-exploring a routing optimization use case: [[Paper](https://arxiv.org/abs/1910.07421)] [[Code](https://github.com/knowledgedefinednetworking/DRL-GNN)]
 
 --- 
+
+- Broader Proposal 
+  - A [broad proposal](https://www.overleaf.com/read/hwhrdrcybmbv) outlines the major ideas, possibilities, and questions for this project. 
