@@ -16,5 +16,6 @@ In this page you will find useful links to DRL Resources:
 ---
 
 ## Related
-### DL Courses
-- [UCB CS182 DL Course](https://www.youtube.com/playlist?list=PL_iWQOsE6TfVmKkQHucjPAoRtIJYt8a5A)
+- [UCB CS188 Intro to AI](https://inst.eecs.berkeley.edu/~cs188/su20/)
+- [Stanford's CS221 Intro to AI](https://stanford-cs221.github.io/spring2020/)
+- [UCB CS182 DL](https://www.youtube.com/playlist?list=PL_iWQOsE6TfVmKkQHucjPAoRtIJYt8a5A)
