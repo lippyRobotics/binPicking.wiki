@@ -4,6 +4,7 @@ This project aims to render a work like [QT-Opt](https://sites.google.com/view/q
 
 ## Table of Contents
 - [Python Resources](https://github.com/learningLogisticsLab/binPicking/wiki#python)
+- [DRL Resources](https://github.com/learningLogisticsLab/binPicking/wiki#drl)
 - [Software and Hardware](https://github.com/learningLogisticsLab/binPicking/wiki#software-and-hardware)
 - [Core Research Papers](https://github.com/learningLogisticsLab/binPicking/wiki#core-research-papers)
 - Development Stages
@@ -17,6 +18,10 @@ This project aims to render a work like [QT-Opt](https://sites.google.com/view/q
 ---
 ### Python
 - [Resources: python, numpy, scipy, matplotlib, conda, virtualenv](https://github.com/learningLogisticsLab/binPicking/wiki/python_resources)
+
+---
+### DRL
+- [Resources: Sample Code, Courses, and more](https://github.com/learningLogisticsLab/binPicking/wiki/drl_resources)
 
 ---
 ### Software and Hardware
