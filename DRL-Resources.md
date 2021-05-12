@@ -8,9 +8,9 @@ In this page you will find useful links to DRL Resources:
 
 ## Courses 
  - [Stanford's RL Introductory Course](https://www.youtube.com/playlist?list=PLLOV-xJQbUzCrLBX0kojoDbVMNAYMuwo0)
-### Research focused
+#### Research focused
 - [BAIRs Deep RL Course](http://rail.eecs.berkeley.edu/deeprlcourse/) - multiple semesters available.
-### Production focused
+#### Production focused
 - [Fullstack Deep Learning](https://fullstackdeeplearning.com/spring2021/) - designed to take DRL to production
 
 ---
