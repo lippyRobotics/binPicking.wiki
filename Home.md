@@ -21,7 +21,7 @@ This project aims to render a work like [QT-Opt](https://sites.google.com/view/q
 
 ---
 ### DRL
-- [Resources: Sample Code, Courses, and more](https://github.com/learningLogisticsLab/binPicking/wiki/drl_resources)
+- [Resources: Sample Code, Courses, and more](https://github.com/learningLogisticsLab/binPicking/wiki/DRL-Resources)
 
 ---
 ### Software and Hardware
