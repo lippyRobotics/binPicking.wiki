@@ -12,9 +12,13 @@ Before you use python, understand how to install packages using Virualenvs or Co
 #### Conda
 - https://conda.io/projects/conda/en/latest/user-guide/index.html
 
+---
+
 ### Python, Numpy, SciPy, Matplotlib
 The jupyter notebook below will give you a gentle introduction into core concepts in python, numpy, scipy, and matplotlib.
 - https://colab.research.google.com/github/cs231n/cs231n.github.io/blob/master/python-colab.ipynb
+
+---
 
 ### import
 **import statements** are very important and you will use them throughout python. It is good to learn to use them well early.
