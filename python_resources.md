@@ -23,8 +23,8 @@ The jupyter notebook below will give you a gentle introduction into core concept
 
 ---
 
-### import
-**import statements** are very important and you will use them throughout python. It is good to learn to use them well early.
+### import statements
+import statements are very important and you will use them throughout python. It is good to learn to use them well early.
 - https://chrisyeh96.github.io/2017/08/08/definitive-guide-python-imports.html
 
 
