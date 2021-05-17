@@ -1,14 +1,23 @@
 Before you use python, understand how to install packages using Virualenvs or Conda. As well as the use of Pip. 
 
-VirtualEnvs, Pip, and (mini)Conda
+### VirtualEnvs, Pip, and (mini)Conda
+
+#### VirtualEnv's
 - https://www.i2tutorials.com/python-tutorial/python-virtualenv/
+
+#### Pip
+- https://realpython.com/what-is-pip/
 - https://snarky.ca/why-you-should-use-python-m-pip/
+
+#### Conda
 - https://conda.io/projects/conda/en/latest/user-guide/index.html
 
-Learn to use Python, Numpy, SciPy, Matplotlib
+### Python, Numpy, SciPy, Matplotlib
+The jupyter notebook below will give you a gentle introduction into core concepts in python, numpy, scipy, and matplotlib.
 - https://colab.research.google.com/github/cs231n/cs231n.github.io/blob/master/python-colab.ipynb
 
-Then onto the very important idea of how to use **import statements**:
+### import
+**import statements** are very important and you will use them throughout python. It is good to learn to use them well early.
 - https://chrisyeh96.github.io/2017/08/08/definitive-guide-python-imports.html
 
 
