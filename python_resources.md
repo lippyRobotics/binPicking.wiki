@@ -26,6 +26,7 @@ which pip
 from the command line. Avoid the use of the system's python/pip (although this is inevitable when using ROS). 
 
 More on using python ROS and virtualenv's later.
+
 ---
 
 ### Python, Numpy, SciPy, Matplotlib
