@@ -9,8 +9,11 @@ Before you use python, understand how to install packages using Virualenvs or Co
 - https://www.i2tutorials.com/python-tutorial/python-virtualenv/
 
 #### Pip
-- https://realpython.com/what-is-pip/
-- https://snarky.ca/why-you-should-use-python-m-pip/
+- What is PIP: https://realpython.com/what-is-pip/
+- Installing packages wit PIP: https://snarky.ca/why-you-should-use-python-m-pip/
+- Cheatsheet: https://angelesbroullon.gitlab.io/code-notepad/2020/10/05/python-pip/
+- pip install requirements -r: https://note.nkmk.me/en/python-pip-install-requirements/
+- pip -e (editable mode): https://stackoverflow.com/questions/35064426/when-would-the-e-editable-option-be-useful-with-pip-install
 
 #### Conda
 - https://conda.io/projects/conda/en/latest/user-guide/index.html
