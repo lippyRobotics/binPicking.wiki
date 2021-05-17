@@ -18,7 +18,14 @@ Before you use python, understand how to install packages using Virualenvs or Co
 Warnings:
 - I recommend working directly with virtualenv + pip
 - Do not mix conda and pip as indicated [here](https://www.anaconda.com/blog/using-pip-in-a-conda-environment). 
+- Use pip only inside created virtualenv env. Check which python and pip versions you are using with the command:
+````
+which python
+which pip
+````
+from the command line. Avoid the use of the system's python/pip (although this is inevitable when using ROS). 
 
+More on using python ROS and virtualenv's later.
 ---
 
 ### Python, Numpy, SciPy, Matplotlib
