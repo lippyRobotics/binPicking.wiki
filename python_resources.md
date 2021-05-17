@@ -15,6 +15,10 @@ Before you use python, understand how to install packages using Virualenvs or Co
 #### Conda
 - https://conda.io/projects/conda/en/latest/user-guide/index.html
 
+Warnings:
+- I recommend working directly with virtualenv + pip
+- Do not mix conda and pip as indicated [here](https://www.anaconda.com/blog/using-pip-in-a-conda-environment). 
+
 ---
 
 ### Python, Numpy, SciPy, Matplotlib
