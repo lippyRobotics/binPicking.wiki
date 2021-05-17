@@ -1,4 +1,7 @@
-Before you use python, understand how to install packages using Virualenvs or Conda. As well as the use of Pip. 
+Before you use python, understand how to install packages using Virualenvs or Conda. As well as the use of Pip:
+
+---
+
 
 ### VirtualEnvs, Pip, and (mini)Conda
 
