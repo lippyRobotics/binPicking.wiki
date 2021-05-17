@@ -6,6 +6,7 @@ This project aims to render a work like [QT-Opt](https://sites.google.com/view/q
 - [Python Resources](https://github.com/learningLogisticsLab/binPicking/wiki#python)
 - [DRL Resources](https://github.com/learningLogisticsLab/binPicking/wiki#drl)
 - [Software and Hardware](https://github.com/learningLogisticsLab/binPicking/wiki#software-and-hardware)
+- [Our Tools](https://github.com/learningLogisticsLab/binPicking/wiki/#tools)
 - [Core Research Papers](https://github.com/learningLogisticsLab/binPicking/wiki#core-research-papers)
 - Development Stages
    - Simulation:
@@ -36,6 +37,9 @@ This project aims to render a work like [QT-Opt](https://sites.google.com/view/q
 - Camera: TBD
 - Objects: TBD
 
+---
+### Tools
+- [Tools: [Robosuite](https://github.com/learningLogisticsLab/binPicking/wiki/Robosuite), Benchmarks]
 ---
 ### Core Research Papers
 - Large-Scale Bin-Picking
