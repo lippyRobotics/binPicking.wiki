@@ -153,7 +153,9 @@ A good way to become familiar with how this happens is to debug.
 
 ### 05 Arrangement
 
-Now that we can access the objects in code, we must always adapt the modeling environment to place them in an appropriate position regardless if we import 1, 10, 30, objects. The code needs to compute all spatial coordinates of these objects in the simulation environment to know where to place them. I.e. you have a bin in front of the robot, where all objects need to be placed, how to determine their positions? Need to consider the object's radius so that we don't place two objects in such a way that they penetrate each other at the time of initialization. 
+Now that we can access the objects in code, we must always adapt the modeling environment to place them in the world according to some strategy regardless if we import 1, 10, 30, objects. The code needs to compute all spatial coordinates of these objects in the simulation environment to know where to place them. I.e. if you have a bin in front of the robot, given a strategy, determine where all the objects need to be placed. Different strategies will choose positions differently. For example, (i) Dump: dump them all towards the center and let them fall on top of each other, (ii) Stack: neatly and densely stack objects in an organized way, (iii) Line around the wall of the bin. 
+
+Warning: It's necessary to consider the object's radius/width such that we don't place two objects in such a way that they penetrate each other at the time of initialization. If penetration happens, the simulator may lead to aggressive movement of objects. 
 
 Robosuite uses the task classes to establish all specific aspects of the environment. Head over to [bin_picking.py](https://github.com/learningLogisticsLab/robosuite/blob/more_objects/robosuite/environments/manipulation/bin_picking.py). 
 
@@ -190,9 +192,9 @@ Similarly, we need to look throughout the entire class where fixed names like th
                 self.obj_names,
 ````
 
-Now, we need to tell the code to adjust positions appropriately according to the number of objects. There are at least two methods involved in this. There may be more: `_reset_internal(self)` and `def _get_placement_initializer(self)`.
+Now, we need to tell the code to adjust positions appropriately according to the (A) Strategy and (B) the number of objects. There are at least two methods involved in this. There may be more: `_reset_internal(self)` and `def _get_placement_initializer(self)`.
 
-A final aspect is to load another 30 objects every time we finish an experiment (epoch) run. Will need to double-check this email and learn from how the QT-OPT paper did it.
+A final aspect is to load a new set of training/testing N objects every time we finish an experiment (episode) run. Will need to double-check this email and learn from how the QT-OPT paper did it.
 
 Some things that we need to determine here are:
 - Can we "pile" objects? If yes, how. Place objects in the air, separate enough from each other, so they fall due to gravity, and then pile up?
