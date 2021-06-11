@@ -12,6 +12,12 @@ To start, the panda robot can be used (including the simulated Panda ROS version
 
 When we program ROS code, we want to abstract away publications/subscriptions inside clases/constructors and simply be able to call simple methods to achieve different functionality. A good example of this is baxter's api by rethinkrobotics. For example, in this 'Hello World' [example](https://sdk.rethinkrobotics.com/wiki/Hello_Baxter), look at how you can instantiate the limb class and then simply call a method to (i) get the arm's joint angles or (ii) move the arm to a desire location. The API for baxter's system is found [here](https://sdk.rethinkrobotics.com/wiki/API_Reference#arm-joints). Please verify if this kind of abstraction already exists in Panda. Otherwise, we will create it and use it to communicate with Panda. Including any associated sensors like cameras/FT sensors. 
 
+**Examples of RL Interfaces with ROS**
+- [Sawyer](https://github.com/mihdalal/sawyer_control)
+- [Panda](https://github.com/rvl-lab-utoronto/panda_robot)
+- [KUKA-IWA](https://github.com/TomasMerva/ROS_KUKA_env/blob/master/kuka_push/scripts/kuka_agent.py)
+
+
 What would you replace:
 - All sensor observations: get from ROS
 - All commands to move (i.e. step() methods)
@@ -21,7 +27,7 @@ What would you replace:
   -- reward(): analyze the robot/scene via cameras/sensors and return reward
   -- reset(): move the robot, analyze the scene.
 
-Roadmap:
+**Roadmap**
 
 1. Do a presentation on the software organization of the ROS/GYM interface at: https://github.com/learningLogisticsLab/panda_robot
 2. Do a presentation on the software organization of robosuite.ai
