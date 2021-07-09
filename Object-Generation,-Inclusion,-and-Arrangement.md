@@ -137,8 +137,10 @@ objs        = [ item.replace('Visual','') for item in visualObjs ]        # remo
 ````
 
 ##### Challenges:
-- Entering classes manually for 1000x objects in [xml_objects.py](https://github.com/learningLogisticsLab/robosuite/blob/more_objects/robosuite/models/objects/xml_objects.py) is not practical. TODO: discover how to generate boilerplate code that can get filled up automatically. 
-- Use the ID under classification (i.e. **o0001**) to facilitate working with all objects. 
+- Entering classes manually for 1000x objects in [xml_objects.py](https://github.com/learningLogisticsLab/robosuite/blob/more_objects/robosuite/models/objects/xml_objects.py) is not practical. 
+- We will automate a script that builds the python code and appends appropriate code with each new object
+- Use the ID under classification (i.e. **oXXXX**) to facilitate working with all objects. 
+- Note: for visual objects we are currently using oXXXXv, but this breaks compatibility with robosuite's nameVisualObject string. Consider keeping the same format (look at pre-amble of picking.py and _reset_internals() ).
 
 
 #### Become familiar with the object class declaration method:
@@ -192,16 +194,24 @@ Similarly, we need to look throughout the entire class where fixed names like th
                 self.obj_names,
 ````
 
-Now, we need to tell the code to adjust positions appropriately according to the (A) Strategy and (B) the number of objects. There are at least two methods involved in this. There may be more: `_reset_internal(self)` and `def _get_placement_initializer(self)`.
+Now, we need to tell the code to adjust positions appropriately according to the (A) Strategy and (B) the number of objects. 
+Method to update are:
+- `_reset_internal(self)`
+- `_get_placement_initializer(self)`.
+- `_setup_references(self)`
+
+We will assume three main strategies: organized (neat stacks of objects - typically boxes), jumbled (placed randomly anywhere in the bin), and wall (lined with the wall). We can select a strategy in a fixed manner or randomly. We will use the following global list in picking.py to define these:
+`object_reset_strategy_cases = ['organized', 'jumbled', 'wall', 'random']`
+
+Num objects to load and which objects to load:
+- num_obj_in_db = total number of objects offline
+- num_obj_to_load = how many objs to put in the bin at one time
+- num_objs = this will be a number we use for the Graph Neural Network. Out of the num_objs we load, should we model all of them? You may not necessarily do this if the computation requirements are too high. You may choose to model fewer objects than those available. 
+
+Then, whenever we reset the simulation, should we keep the same objects, or new ones? This will be controlled by `self.object_randomization   = object_randomization`
 
 A final aspect is to load a new set of training/testing N objects every time we finish an experiment (episode) run. Will need to double-check this email and learn from how the QT-OPT paper did it.
 
 Some things that we need to determine here are:
-- Can we "pile" objects? If yes, how. Place objects in the air, separate enough from each other, so they fall due to gravity, and then pile up?
-- Or, should we try to space them out as neatly as possible?
-- Do the current bins work if we try to load 30 objects?
 
-Roadmap
-- Create a function that randomly returns a certain number of IDs given a desired number of objects
-- Replace fixed name usage by our new function
-- Develop a formulation to place objects appropriately based on the number of objects. 
+I have developed the 'jumbled' strategy. You will have to help me extend these with **organized** and **random**. 
