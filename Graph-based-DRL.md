@@ -29,3 +29,6 @@ Note, we will have to explore exactly how how to connect node entities (objects 
 3. Study the 3 papers that use Graphs in the home page
 4. Propose a way to connect graphs with SAC in manipulation
 5. Code and Test
+
+### Other works with Graphs and DRL
+1. [Deep Reinforcement Learning meets Graph Neural Networks: exploring a routing optimization use case](https://github.com/knowledgedefinednetworking/DRL-GNN)
