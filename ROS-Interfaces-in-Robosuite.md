@@ -16,7 +16,10 @@ When we program ROS code, we want to abstract away publications/subscriptions in
 - [Sawyer](https://github.com/mihdalal/sawyer_control)
 - [Panda](https://github.com/rvl-lab-utoronto/panda_robot)
 - [KUKA-IWA](https://github.com/TomasMerva/ROS_KUKA_env/blob/master/kuka_push/scripts/kuka_agent.py)
-- [PEARLS2](https://github.com/StanfordVL/perls2)
+- [PEARLS2](https://github.com/StanfordVL/perls2) (has an implementation with Sawyer).
+
+Also Study QT-OPT, after which our work is inspired
+- [QT-OPT](google-research/tensor2robot.git)
 
 
 What would you replace:
